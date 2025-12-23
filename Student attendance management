@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX 50
+
+struct Student {
+    int rollNo;
+    char name[50];
+    int attendance;   // 1 = Present, 0 = Absent
+};
+
+int main() {
+    struct Student s[MAX];
+    int n = 0, choice, i, roll;
+    
+    while (1) {
+        printf("\n----- Student Attendance Management -----\n");
+        printf("1. Add Students\n");
+        printf("2. Mark Attendance\n");
+        printf("3. View Attendance Report\n");
+        printf("4. Exit\n");
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+        case 1:
+            printf("Enter number of students: ");
+            scanf("%d", &n);
+
+            for (i = 0; i < n; i++) {
+                printf("\nEnter Roll No: ");
+                scanf("%d", &s[i].rollNo);
+
+                printf("Enter Name: ");
+                scanf("%s", s[i].name);
+
+                s[i].attendance = 0; // Default absent
+            }
+            break;
+
+        case 2:
+            printf("\nMark Attendance\n");
+            for (i = 0; i < n; i++) {
+                printf("Is %s (Roll %d) present? (1=Yes, 0=No): ",
+                       s[i].name, s[i].rollNo);
+                scanf("%d", &s[i].attendance);
+            }
+            break;
+
+        case 3:
+            printf("\n--- Attendance Report ---\n");
+            printf("Roll No\tName\t\tStatus\n");
+
+            for (i = 0; i < n; i++) {
+                printf("%d\t%s\t\t%s\n",
+                       s[i].rollNo,
+                       s[i].name,
+                       s[i].attendance ? "Present" : "Absent");
+            }
+            break;
+
+        case 4:
+            printf("Exiting program...\n");
+            return 0;
+
+        default:
+            printf("Invalid choice! Try again.\n");
+        }
+    }
+}
